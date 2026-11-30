@@ -88,3 +88,5 @@ brew "atlassian/acli/acli"
 cask "qlmarkdown"
 # WYSIWYG Markdown editor and viewer (paid after a trial)
 cask "typora"
+# Code-intelligence engine for AI agents (graph index served over MCP); `gortex install` is not run by chezmoi
+cask "zzet/tap/gortex"
