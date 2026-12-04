@@ -90,3 +90,5 @@ cask "qlmarkdown"
 cask "typora"
 # Code-intelligence engine for AI agents (graph index served over MCP); `gortex install` is not run by chezmoi
 cask "zzet/tap/gortex"
+# Terminal Markdown viewer (the `mdd` command), with tables, diagrams and live reload
+brew "qu8n/tap/mddog"
