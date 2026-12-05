@@ -67,5 +67,10 @@ data.setdefault("extraKnownMarketplaces", {})["plain-english-marketplace"] = {
 }
 data.setdefault("enabledPlugins", {})["plain-english@plain-english-marketplace"] = True
 
+# Use the plugin's output style in every project. `/config` only saves a choice
+# to the current project's .claude/settings.local.json, which still overrides
+# this one there.
+data["outputStyle"] = "plain-english:Plain English"
+
 json.dump(data, sys.stdout, indent=2, ensure_ascii=False)
 sys.stdout.write("\n")
