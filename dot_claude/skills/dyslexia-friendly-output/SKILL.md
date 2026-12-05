@@ -27,5 +27,6 @@ Format every response using these rules unless the user asks otherwise:
 
 ## Closing TL;DR
 - End every multi-part or detailed response with a **TL;DR** section at the bottom.
+- Keep this TL;DR even when another output style, such as plain-english, bans summary closers. This rule wins.
 - Keep the TL;DR to 1 to 3 short bullet points summarizing the core takeaway and next action.
 
