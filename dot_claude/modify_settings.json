@@ -58,5 +58,14 @@ if mod_dir not in plugin_dirs:
     plugin_dirs.append(mod_dir)
 env["CLAUDE_CODE_PLUGIN_DIRS"] = os.pathsep.join(plugin_dirs)
 
+# Plain English writing skills, from its own marketplace (github.com/b1rdmania/
+# claude-plain-english-skill). Claude Code installs a plugin that is enabled
+# here but missing, so a fresh machine gets it without running `claude plugin
+# install`. Both keys are merged, so plugins and marketplaces added by hand survive.
+data.setdefault("extraKnownMarketplaces", {})["plain-english-marketplace"] = {
+    "source": {"source": "github", "repo": "b1rdmania/claude-plain-english-skill"}
+}
+data.setdefault("enabledPlugins", {})["plain-english@plain-english-marketplace"] = True
+
 json.dump(data, sys.stdout, indent=2, ensure_ascii=False)
 sys.stdout.write("\n")
