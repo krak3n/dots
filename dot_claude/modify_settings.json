@@ -67,6 +67,14 @@ data.setdefault("extraKnownMarketplaces", {})["plain-english-marketplace"] = {
 }
 data.setdefault("enabledPlugins", {})["plain-english@plain-english-marketplace"] = True
 
+# Go skills (github.com/samber/cc-skills-golang), reviewed at commit 545e9d9. They
+# pre-approve Bash(go:*), Bash(git:*) and WebFetch while a skill is active. The
+# plugin is listed in the `samber` marketplace, a small repo that points at it.
+data["extraKnownMarketplaces"]["samber"] = {
+    "source": {"source": "github", "repo": "samber/cc"}
+}
+data["enabledPlugins"]["cc-skills-golang@samber"] = True
+
 # Use the plugin's output style in every project. `/config` only saves a choice
 # to the current project's .claude/settings.local.json, which still overrides
 # this one there.
