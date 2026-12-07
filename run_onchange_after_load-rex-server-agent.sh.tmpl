@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+# io.krak3n.rex-server.plist hash: {{ include "private_Library/LaunchAgents/io.krak3n.rex-server.plist.tmpl" | sha256sum }}
+
+# launchd only picks up a new LaunchAgent at the next login, so load it now.
+# bootout first so a changed plist replaces the loaded one; it fails when
+# nothing is loaded, which is fine. The agent only runs `rex server start`,
+# which does nothing if a server is already up, so loading it is harmless.
+label=io.krak3n.rex-server
+plist="$HOME/Library/LaunchAgents/$label.plist"
+domain="gui/$(id -u)"
+
+launchctl bootout "$domain/$label" 2>/dev/null || true
+launchctl bootstrap "$domain" "$plist"

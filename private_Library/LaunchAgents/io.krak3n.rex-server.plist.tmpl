@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Starts the Rex server at login, so sessions and resumable agents come back
+       after a reboot without opening the Rex app first. `rex server start` is
+       idempotent and detaches: it hands the server to its own launchd job and
+       exits, so there is no KeepAlive here, and it does nothing if a server is
+       already running. `rex server install` (boot-time start) is Linux only.
+       The path goes through Versions/Current, which follows app updates. -->
+  <key>Label</key>
+  <string>io.krak3n.rex-server</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>rex={{ joinPath .chezmoi.homeDir "Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" | squote }}; [ -x "$rex" ] &amp;&amp; exec "$rex" server start</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>
