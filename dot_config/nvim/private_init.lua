@@ -583,7 +583,10 @@ require("mason").setup({
 })
 
 require("mason-lspconfig").setup({
-  ensure_installed = { "gopls", "lua_ls", "terraformls", "tflint", "yamlls" },
+  ensure_installed = { "gopls", "lua_ls", "tofu_ls", "tflint", "yamlls" },
+  -- terraform-ls may still be installed in Mason from before the move to
+  -- tofu-ls; keep it from attaching beside tofu-ls (see the OpenTofu block below).
+  automatic_enable = { exclude = { "terraformls" } },
 })
 
 -- buf_ls isn't a Mason package (there's nothing to install) -- it's just
@@ -712,17 +715,14 @@ vim.keymap.set("n", "<leader>dt", function()
   require("neotest").run.run({ strategy = "dap" })
 end, { desc = "Debug: Nearest Go Test" })
 
--- Terraform
-vim.lsp.config("terraformls", {
-  root_dir = util.root_pattern(".terraform", ".git", "*.tf"),
-  settings = {
-    terraform = {
-      experimentalFeatures = {
-        validateOnSave = true,
-      },
-    },
-  },
-})
+-- OpenTofu. tofu-ls also attaches to the `terraform` filetype, so it replaces
+-- terraform-ls here: running both would give every .tf buffer duplicate
+-- completions and diagnostics.
+-- Not enabled by mason-lspconfig on its own here, so enable it directly. It
+-- keeps nvim-lspconfig's default root markers (.terraform, .git): a root_dir
+-- built with lspconfig.util.root_pattern never calls Neovim's on_dir callback,
+-- so the server would never start.
+vim.lsp.enable("tofu_ls")
 
 vim.lsp.config("tflint", {
   cmd = { "tflint", "--langserver" },
