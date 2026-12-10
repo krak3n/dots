@@ -92,3 +92,5 @@ cask "typora"
 cask "zzet/tap/gortex"
 # Terminal Markdown viewer (the `mdd` command), with tables, diagrams and live reload
 brew "qu8n/tap/mddog"
+# Open-source Terraform fork for infrastructure as code (the `tofu` command)
+brew "opentofu"
