@@ -94,3 +94,5 @@ cask "zzet/tap/gortex"
 brew "qu8n/tap/mddog"
 # Open-source Terraform fork for infrastructure as code (the `tofu` command)
 brew "opentofu"
+# OpenTofu language server (editor completion and diagnostics for .tf files)
+brew "tofu-ls"
