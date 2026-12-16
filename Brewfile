@@ -80,6 +80,8 @@ brew "glow"
 brew "poppler"
 # Firefox-based web browser with vertical tabs and workspaces
 cask "zen"
+# Light WebKit-based web browser for the Mac (Search)
+cask "search-browser"
 # Static analyser that finds security issues in GitHub Actions workflows
 brew "zizmor"
 # Atlassian CLI, for Jira and Confluence from the terminal (tap-qualified: not in homebrew/core)
