@@ -78,10 +78,6 @@ cask "gcloud-cli"
 brew "glow"
 # PDF rendering library (pdftotext, pdftoppm, etc.)
 brew "poppler"
-# Firefox-based web browser with vertical tabs and workspaces
-cask "zen"
-# Light WebKit-based web browser for the Mac (Search)
-cask "search-browser"
 # Open-source Chromium browser that replaces Arc (spaces, pinned tabs, split view; Cra)
 cask "cra"
 # Static analyser that finds security issues in GitHub Actions workflows
