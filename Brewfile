@@ -82,6 +82,8 @@ brew "poppler"
 cask "zen"
 # Light WebKit-based web browser for the Mac (Search)
 cask "search-browser"
+# Open-source Chromium browser that replaces Arc (spaces, pinned tabs, split view; Cra)
+cask "cra"
 # Static analyser that finds security issues in GitHub Actions workflows
 brew "zizmor"
 # Linux utilities that build on macOS, e.g. flock and getopt (keg-only: not on PATH, run from $(brew --prefix util-linux)/bin)
