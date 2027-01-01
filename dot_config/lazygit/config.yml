@@ -32,3 +32,11 @@ git:
       name: "delta"
       colorArg: "always"
       command: "delta --paging=never"
+    # DiffBandit renderers; switch between renderers in lazygit with `|`.
+    - type: "stdinFilter"
+      name: "diffbandit"
+      colorArg: "never"
+      command: "diffbandit pager --{{colorScheme}} --width={{width}}"
+    - type: "extDiff"
+      name: "diffbandit ext-diff"
+      command: "diffbandit ext-diff --{{colorScheme}} --width={{width}} --context={{diffContext}}"
