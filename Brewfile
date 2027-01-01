@@ -80,6 +80,8 @@ brew "glow"
 brew "poppler"
 # Open-source Chromium browser that replaces Arc (spaces, pinned tabs, split view; Cra)
 cask "cra"
+# Interactive terminal diff, 3-way merge and Git workbench (tap-qualified: not in homebrew/core)
+brew "coreykaylor/tap/diffbandit"
 # Static analyser that finds security issues in GitHub Actions workflows
 brew "zizmor"
 # Linux utilities that build on macOS, e.g. flock and getopt (keg-only: not on PATH, run from $(brew --prefix util-linux)/bin)
